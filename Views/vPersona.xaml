@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="acalderonS5Online.Views.vPersona"
+             Title="vPersona">
+    <VerticalStackLayout
+        Padding="20"
+        Spacing="20">
+        <Label 
+            Text="SEMANA 5: BDD LOCAL SQLITE"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            FontSize="18"
+            TextColor="Blue"/>
+
+        <Entry 
+            x:Name="txtNombre" 
+            Placeholder="Ingrese el Nombre o ID"/>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Button 
+                x:Name="btnAgregar"
+                Text="Agregar Persona" 
+                Grid.Row="0"
+                Grid.Column="0"
+            Clicked="btnAgregar_Clicked"/>
+            <Label
+                x:Name="lblMensaje"
+                Grid.Row="1"
+                Grid.Column="0"/>
+            <Button 
+                x:Name="btnEliminar"
+                Text="Borrar Persona" 
+                Grid.Row="2"
+                Grid.Column="0"
+                Clicked="btnEliminar_Clicked"/>
+            <Label
+                x:Name="lblMensajeElm"
+                Grid.Row="3"
+                Grid.Column="0"/>
+            <Button 
+                x:Name="btnActualizar"
+                Text="Actualizar Persona" 
+                Grid.Row="4"
+                Grid.Column="0"
+                Clicked="btnActualizar_Clicked"/>
+            <Label
+                x:Name="lblMensajeAct"
+                Grid.Row="5"
+                Grid.Column="0"/>
+            <Button 
+                x:Name="btnListar"
+                Text="Listar Personas" 
+                Grid.Row="6"
+                Grid.Column="0"
+                Clicked="btnListar_Clicked"/>
+            <Label
+                x:Name="lblListar"
+                Grid.Row="7"
+                Grid.Column="0"/>
+            <CollectionView x:Name="ListaPersonas"
+                            Grid.Row="8"
+                            Grid.Column="0">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Label Text="{Binding Id}"
+                               Grid.Row="0"
+                               Grid.Column="0"/>
+                            <Label Text="{Binding Nombre}"
+                               Grid.Row="0"
+                               Grid.Column="1"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+            
+    </VerticalStackLayout>
+</ContentPage>
